@@ -130,25 +130,75 @@ span.highlight {
   background-color: #ffffd0;
 }
 
-/* Mobile layout for Research section */
+/* Mobile layout */
 @media (max-width: 768px) {
-  /* Make research items display as block on mobile */
-  table tbody tr {
-    display: flex;
-    flex-direction: column;
+  /* Ensure body doesn't overflow */
+  body {
+    overflow-x: hidden;
   }
   
-  /* Image first, full width */
-  table tbody tr td:first-child {
-    width: 100% !important;
-    padding: 10px 20px !important;
-    order: 1;
+  /* Images should scale to fit */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
   }
   
-  /* Text below image, full width */
-  table tbody tr td:last-child {
+  /* Keep intro table side-by-side on mobile */
+  .intro-table {
+    display: table !important;
+  }
+  
+  .intro-table tbody {
+    display: table-row-group !important;
+  }
+  
+  .intro-table tbody tr {
+    display: table-row !important;
+  }
+  
+  .intro-table tbody tr td {
+    display: table-cell !important;
+    vertical-align: middle !important;
+  }
+  
+  /* Adjust intro text column on mobile */
+  .intro-table tbody tr td:first-child {
+    width: 60% !important;
+    padding: 10px !important;
+  }
+  
+  /* Adjust intro photo column on mobile */
+  .intro-table tbody tr td:last-child {
+    width: 40% !important;
+    padding: 10px !important;
+  }
+  
+  /* Research section - stack image and text vertically */
+  .research-table tbody tr {
+    display: block !important;
     width: 100% !important;
-    padding: 10px 20px !important;
-    order: 2;
+  }
+  
+  .research-table tbody tr td {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 10px 15px !important;
+    box-sizing: border-box;
+  }
+  
+  /* Adjust name size for mobile */
+  name {
+    font-size: 24px;
+  }
+  
+  /* Adjust heading size for mobile */
+  heading {
+    font-size: 22px;
+  }
+  
+  /* Make paragraphs and text more readable on mobile */
+  p {
+    font-size: 13px;
   }
 }
